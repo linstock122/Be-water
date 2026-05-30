@@ -2,25 +2,38 @@
 
 ## 1. 项目概述
 
-基于 DeepSeek 大语言模型 + 百度智能云 ASR/TTS 的水利工程技术语音问答助手。支持文本问答、语音识别、语音合成三大核心功能，覆盖防洪、灌溉、水电、航运、基础处理等水利专业领域。
+基于 DeepSeek / 百度文心 / 阿里通义大语言模型 + 百度智能云 ASR/TTS 的水利工程技术语音问答助手。支持文本问答、语音识别、语音合成三大核心功能，覆盖防洪、灌溉、水电、航运、基础处理等水利专业领域。
 
 ### 技术栈
 
 | 层 | 技术 |
 |---|---|
 | Web 框架 | Flask 2.3+ (Blueprint RESTful API) |
-| 大模型 | DeepSeek Chat (OpenAI 兼容接口) |
+| 大模型 | DeepSeek / 百度文心 Qianfan / 阿里通义 DashScope |
 | 语音识别 | 百度智能云短语音识别 (OAuth 2.0) |
 | 语音合成 | 百度智能云语音合成 |
 | 数据库 | SQLite + SQLAlchemy ORM |
 | 向量检索 | Milvus (可选) |
 | 前端 | 单页 HTML + Web Audio API |
+| 故障切换 | 多模型冗余 + 自动故障切换 |
 
 ### 核心模块（报告 8.1）
 
 ```
 VCL (8.1.1) → ASR (8.1.2) → LLM (8.1.3) → TTS (8.1.4) → VRL (8.1.5)
 语音采集      语音识别      核心交互      语音合成      语音响应
+```
+
+### 多模型故障切换架构
+
+系统支持多模型冗余部署，主模型失败时自动切换到备用模型：
+
+```
+用户请求 → FailoverManager → 主模型(DeepSeek)
+                               ↓ 失败
+                          备用1(文心Qianfan)
+                               ↓ 失败
+                          备用2(通义DashScope)
 ```
 
 ---
@@ -45,25 +58,34 @@ WCA_DEBUG=true
 # Flask 密钥
 WCA_SECRET_KEY=your-secret-key
 
-# ---- DeepSeek API（必填） ----
+# ---- DeepSeek API（主模型）----
 WCA_LLM_API_KEY=sk-your-deepseek-key
 WCA_LLM_API_BASE=https://api.deepseek.com
 WCA_LLM_MODEL=deepseek-chat
 
-# ---- 百度 ASR（语音识别，必填） ----
+# ---- 百度 ASR（语音识别）----
 WCA_ASR_API_KEY=your-baidu-api-key
 WCA_ASR_SECRET_KEY=your-baidu-secret-key
 WCA_ASR_APP_ID=your-baidu-app-id
 
-# ---- 百度 TTS（语音合成，必填） ----
+# ---- 百度 TTS（语音合成）----
 WCA_TTS_API_KEY=your-baidu-api-key
 WCA_TTS_SECRET_KEY=your-baidu-secret-key
 WCA_TTS_APP_ID=your-baidu-app-id
+
+# ---- 百度文心 Qianfan（备用模型，可选）----
+WCA_QIANFAN_API_KEY=your-qianfan-api-key
+WCA_QIANFAN_SECRET_KEY=your-qianfan-secret-key
+
+# ---- 阿里通义 DashScope（备用模型，可选）----
+WCA_DASHSCOPE_API_KEY=your-dashscope-api-key
 ```
 
 > **获取 API 密钥**：
 > - DeepSeek: <https://platform.deepseek.com/api_keys>
 > - 百度智能云 ASR/TTS: <https://console.bce.baidu.com/ai/#/ai/speech/overview/index>
+> - 百度文心一言: <https://console.bce.baidu.com/qianfan/overview>
+> - 阿里通义千问: <https://dashscope.aliyun.com/>
 
 ### 2.3 配置项完整列表
 
@@ -80,6 +102,9 @@ WCA_TTS_APP_ID=your-baidu-app-id
 | `WCA_TTS_API_KEY` | — | 百度 TTS API Key |
 | `WCA_TTS_SECRET_KEY` | — | 百度 TTS Secret Key |
 | `WCA_TTS_APP_ID` | — | 百度 TTS App ID |
+| `WCA_QIANFAN_API_KEY` | — | 百度文心 API Key（备用模型） |
+| `WCA_QIANFAN_SECRET_KEY` | — | 百度文心 Secret Key |
+| `WCA_DASHSCOPE_API_KEY` | — | 阿里通义 API Key（备用模型） |
 | `WCA_DATABASE_PATH` | data/water_knowledge.db | SQLite 数据库路径 |
 | `WCA_SESSION_TTL_MINUTES` | 30 | 会话过期时间 |
 | `WCA_MAX_HISTORY_ROUNDS` | 10 | 最大对话轮数 |
@@ -272,7 +297,22 @@ Base URL: `http://localhost:5000/api/v1`
 | `POST` | `/sessions/<id>/messages` | 发送消息 |
 | `GET` | `/sessions/<id>/messages` | 获取消息历史 |
 
-### 5.8 其他接口
+### 5.8 模型管理（多模型故障切换）
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| `GET` | `/model/health` | 多模型健康检查 |
+| `GET` | `/model/status` | 获取当前模型状态 |
+| `PUT` | `/model/switch` | 手动切换 LLM 模型 |
+
+### 5.9 用户认证
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| `POST` | `/auth/login` | 用户登录获取 JWT |
+| `GET` | `/auth/validate` | 验证 JWT 令牌 |
+
+### 5.10 其他接口
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
@@ -280,7 +320,7 @@ Base URL: `http://localhost:5000/api/v1`
 | `GET` | `/terminology/search?term=帷幕灌浆` | 术语库查询 |
 | `PUT` | `/model/config` | 调整模型参数（temperature, top_p 等） |
 
-### 5.9 错误码
+### 5.11 错误码
 
 | 分类 | 示例 | 说明 |
 |---|---|---|
@@ -340,18 +380,21 @@ water_conservancy_assistant/
 ├── main.py                  # 应用入口
 ├── .env                     # 环境变量（API 密钥等）
 ├── requirements.txt         # Python 依赖
+├── Dockerfile               # Docker 镜像构建
+├── docker-compose.yml       # Docker Compose 配置
 ├── config/
 │   ├── settings.py          # 全局配置（pydantic 风格）
 │   └── default_config.json  # 默认配置模板
 ├── app/
-│   ├── __init__.py          # Flask App Factory
+│   ├── __init__.py          # Flask App Factory（含多模型初始化）
 │   ├── api/v1/              # RESTful API
 │   │   ├── chat.py          # 文本问答
 │   │   ├── voice.py         # 语音识别/合成/流程
 │   │   ├── sessions.py      # 会话管理
 │   │   ├── knowledge.py     # 知识库检索
 │   │   ├── terminology.py   # 术语库查询
-│   │   ├── model.py         # 模型参数调优
+│   │   ├── model.py         # 模型管理（故障切换）
+│   │   ├── auth.py          # 用户认证（JWT）
 │   │   └── health.py        # 健康检查
 │   ├── core/                # 核心业务模块
 │   │   ├── voice_capture.py      # VCL 语音采集
@@ -363,14 +406,22 @@ water_conservancy_assistant/
 │   │   ├── session_manager.py    # 会话管理
 │   │   ├── config_manager.py     # 配置管理
 │   │   ├── error_handler.py      # 错误处理
+│   │   ├── failover_manager.py   # 多模型故障切换管理器
 │   │   └── rag/                  # RAG 引擎
 │   ├── services/            # 外部 API 封装
-│   │   ├── llm_service.py   # DeepSeek LLM
-│   │   ├── asr_service.py   # 百度 ASR
-│   │   ├── tts_service.py   # 百度 TTS
-│   │   └── circuit_breaker.py # 熔断器
+│   │   ├── llm_service.py       # DeepSeek LLM
+│   │   ├── qianfan_service.py    # 百度文心服务
+│   │   ├── dashscope_service.py  # 阿里通义服务
+│   │   ├── asr_service.py       # 百度 ASR
+│   │   ├── tts_service.py       # 百度 TTS
+│   │   └── circuit_breaker.py   # 熔断器
+│   ├── midware/             # 中间件
+│   │   ├── auth.py          # JWT 认证
+│   │   ├── rate_limiter.py  # 请求限流
+│   │   └── request_logger.py # 访问日志
 │   ├── models/              # SQLAlchemy 数据模型 (11 表)
-│   └── utils/               # 工具（音频处理、加密等）
+│   ├── utils/               # 工具（音频处理、加密等）
+│   └── static/index.html    # 前端单页界面
 ├── database/                # 数据库连接 + SQL DDL
 ├── scripts/
 │   ├── init_db.py           # 初始化数据库

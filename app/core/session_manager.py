@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """会话管理模块（报告 2.6 / 4.3.2）"""
-from typing import Optional
+from typing import Optional, List
 from datetime import datetime, timedelta
 from app.core.base_module import BaseModule
 from app.utils.helpers import generate_id, expires_at, now
@@ -12,7 +12,7 @@ class SessionContext:
     def __init__(self, session_id: str, user_id: str, device_info: dict = None):
         self.session_id = session_id
         self.user_id = user_id
-        self.history: list[dict] = []
+        self.history: List[dict] = []
         self.last_active = now()
         self.expired_at = expires_at(30)
         self.device_info = device_info or {}
@@ -33,7 +33,7 @@ class SessionManager(BaseModule):
 
     def __init__(self):
         super().__init__(module_id="SessionManager")
-        self._store: dict[str, SessionContext] = {}
+        self._store: dict = {}
         self._session_ttl = 30
         self._max_history = 10
 
@@ -77,7 +77,7 @@ class SessionManager(BaseModule):
     def delete_session(self, session_id: str) -> bool:
         return self._store.pop(session_id, None) is not None
 
-    def get_user_sessions(self, user_id: str) -> list[str]:
+    def get_user_sessions(self, user_id: str) -> List[str]:
         return [sid for sid, ctx in self._store.items() if ctx.user_id == user_id]
 
     def clear_expired_sessions(self) -> int:

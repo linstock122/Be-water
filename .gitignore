@@ -21,6 +21,9 @@ venv*/
 *.swo
 *~
 
+# Office temp files
+~$*
+
 # SQLite databases
 *.db
 *.db-journal
@@ -44,6 +47,7 @@ docker/data/
 # Test artifacts
 .pytest_cache/
 htmlcov/
+.cover
 .coverage
 .coverage.*
 coverage.xml
@@ -52,6 +56,9 @@ coverage.xml
 dist/
 build/
 *.egg-info/
+
+# Model weights (too large for git)
+checkpoints/
 
 # OS
 .DS_Store

@@ -174,6 +174,28 @@ class Settings:
     def rate_limit_per_minute(self) -> int:
         return int(self._data.get("rate_limit_per_minute", 60))
 
+    # --- Qianfan (百度文心) ---
+    @property
+    def qianfan_api_key(self) -> Optional[str]:
+        return self._data.get("qianfan_api_key") or os.environ.get("WCA_QIANFAN_API_KEY")
+
+    @property
+    def qianfan_secret_key(self) -> Optional[str]:
+        return self._data.get("qianfan_secret_key") or os.environ.get("WCA_QIANFAN_SECRET_KEY")
+
+    @property
+    def qianfan_model(self) -> str:
+        return self._data.get("qianfan_model", "ERNIE-4.0-Turbo")
+
+    # --- DashScope (阿里通义) ---
+    @property
+    def dashscope_api_key(self) -> Optional[str]:
+        return self._data.get("dashscope_api_key") or os.environ.get("WCA_DASHSCOPE_API_KEY")
+
+    @property
+    def dashscope_model(self) -> str:
+        return self._data.get("dashscope_model", "qwen-turbo")
+
     def get(self, key: str, default=None):
         return self._data.get(key, default)
 

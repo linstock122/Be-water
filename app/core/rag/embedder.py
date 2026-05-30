@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Embedding 服务封装（报告 9.2.1）"""
-from typing import Optional
+from typing import Optional, List
 from app.core.base_module import BaseModule
 
 
@@ -21,7 +21,7 @@ class Embedder(BaseModule):
     def shutdown(self) -> None:
         self.set_status("idle")
 
-    def embed_query(self, text: str) -> list[float]:
+    def embed_query(self, text: str) -> List[float]:
         """文本 → {dimension}维向量（基于 SHA256 模拟）"""
         _ = text
         import hashlib, struct
@@ -35,5 +35,5 @@ class Embedder(BaseModule):
         norm = sum(v * v for v in vec) ** 0.5
         return [v / norm for v in vec] if norm > 0 else [0.0] * self._dimension
 
-    def embed_documents(self, docs: list) -> list[list[float]]:
+    def embed_documents(self, docs: List) -> List[List[float]]:
         return [self.embed_query(d) for d in docs]

@@ -2,7 +2,7 @@
 """通用辅助函数"""
 import uuid
 from datetime import datetime, timedelta
-from typing import Optional
+from typing import Optional, List
 
 
 def generate_id(prefix: str = "") -> str:
@@ -31,7 +31,7 @@ def truncate(text: str, max_chars: int = 2000) -> str:
     return text[:max_chars] if len(text) > max_chars else text
 
 
-def cosine_similarity(vec_a: list[float], vec_b: list[float]) -> float:
+def cosine_similarity(vec_a: List[float], vec_b: List[float]) -> float:
     """余弦相似度计算"""
     dot = sum(a * b for a, b in zip(vec_a, vec_b))
     norm_a = sum(a * a for a in vec_a) ** 0.5

@@ -140,6 +140,14 @@ class CoreInteraction(BaseModule):
 
     # ----（5）调用 LLM ----
     def _call_llm(self, prompt: str, history: list = None, system: str = None) -> str:
+        from app import get_failover_manager
+        failover_manager = get_failover_manager()
+        if failover_manager:
+            return failover_manager.call(
+                prompt, temperature=self._temperature, top_p=self._top_p,
+                history=history, system_prompt=system,
+            )
+        # 回退到单模型调用
         from app.services.llm_service import LLMService
         svc = LLMService()
         return svc.call(

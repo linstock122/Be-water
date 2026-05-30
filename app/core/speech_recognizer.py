@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """ASR 语音识别模块（报告 8.1.2）"""
-from typing import Optional
+from typing import Optional, List, Tuple
 from app.core.base_module import BaseModule
 from app.utils.audio import AudioData
 
@@ -14,7 +14,7 @@ class SpeechRecognizer(BaseModule):
         super().__init__(module_id="ASR")
         self._provider = "baidu"
         self._fallback_provider = "aliyun"
-        self._hotwords: list[str] = []
+        self._hotwords: List[str] = []
         self._dialect = "mandarin"
         self._confidence_threshold = 60
 
@@ -73,7 +73,7 @@ class SpeechRecognizer(BaseModule):
                           text[:50], corrected[:50], result["confidence"])
         return result
 
-    def recognize_with_fallback(self, audio_data: AudioData) -> tuple[Optional[str], float]:
+    def recognize_with_fallback(self, audio_data: AudioData) -> Tuple[Optional[str], float]:
         """双引擎冗余识别：主引擎失败自动切备"""
         for attempt in range(2):
             try:
@@ -124,7 +124,7 @@ class SpeechRecognizer(BaseModule):
             text = text.replace(wrong, correct)
         return text
 
-    def add_hotwords(self, words: list[str]) -> bool:
+    def add_hotwords(self, words: List[str]) -> bool:
         self._hotwords.extend(words)
         return True
 

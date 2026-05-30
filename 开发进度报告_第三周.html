@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>水利工程技术语音问答助手 — 第一周开发进度报告</title>
+<title>水利工程技术语音问答助手 — 第三周开发进度报告</title>
 <style>
   :root { --primary: #1a5276; --accent: #2980b9; --bg: #f8fafc; --card: #fff; --text: #2c3e50; --muted: #7f8c8d; --border: #dcdde1; --tag-bg: #eaf2f8; --tag-text: #2471a3; --success: #27ae60; --warn: #e67e22; }
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -83,10 +83,10 @@
 <!-- ==================== 封面 ==================== -->
 <div class="cover">
   <h1>水利工程技术语音问答助手</h1>
-  <div class="subtitle">第一周开发进度报告</div>
+  <div class="subtitle">第三周开发进度报告</div>
   <div class="meta">
-    <span>项目周期：第 1 周（2026.05.11 — 2026.05.17）</span><br>
-    <span>提交日期：2026年5月17日</span>
+    <span>项目周期：第 3 周（2026.05.25 — 2026.05.31）</span><br>
+    <span>提交日期：2026年5月31日</span>
   </div>
 </div>
 
@@ -144,13 +144,16 @@
       <li><b>RAG 检索增强生成</b>：AI 构建混合检索引擎（向量检索 + BM25 + RRF 融合），包括 Embedder 向量嵌入、VectorStore 向量存储、HallucinationDetector 幻觉检测、PromptManager 提示词管理。</li>
       <li><b>前端交互界面</b>：AI 生成单页 HTML（内嵌 CSS/JS），包含文本问答区、语音录制/播放区、术语查询面板、流水线状态可视化。</li>
       <li><b>认证与安全</b>：AI 实现 JWT 令牌认证中间件、RBAC 角色权限控制、请求频率限制器。</li>
+      <li><b>多模型服务封装</b>：AI 编写多模型服务封装（百度文心 qianfan + 阿里通义 dashscope），实现统一的 LLMResponse 包装类，各服务返回数据统一转换为标准格式。</li>
+      <li><b>故障切换管理器</b>：AI 实现 FailoverManager 故障切换管理器，支持多模型注册与优先级排序、主模型失败时自动切换备用模型、后台健康检查线程。</li>
+      <li><b>容器化部署</b>：AI 生成 Dockerfile 和 docker-compose.yml，实现 docker-compose 一键启动完整服务。</li>
     </ol>
-    <p>共计向 AI 发出约 40+ 次编码指令，涵盖从架构设计到功能实现的全部环节，AI 生成代码覆盖率达到 90% 以上。</p>
+    <p>共计向 AI 发出约 50+ 次编码指令，涵盖从架构设计到功能实现的全部环节，AI 生成代码覆盖率达到 90% 以上。</p>
   </div>
 
   <div class="section-subtitle">2.3 AI 辅助测试与调试</div>
   <div class="card">
-    <p>利用 AI 自动生成 pytest 单元测试用例，覆盖 audio 工具函数、error_handler 错误处理、rate_limiter 限流、session_manager 会话管理等模块。AI 还协助完成了依赖安装问题排查（如 webrtcvad 在 Python 3.13 下编译失败的问题诊断与解决方案）。</p>
+    <p>利用 AI 自动生成 pytest 单元测试用例，覆盖 audio 工具函数、error_handler 错误处理、rate_limiter 限流、session_manager 会话管理等模块。AI 还协助完成了依赖安装问题排查，如 webrtcvad 在 Python 3.13 下编译失败的问题诊断与解决方案。</p>
   </div>
 </div>
 
@@ -200,7 +203,7 @@
           ⑤ Milvus 向量数据库对接（内存存储迁移至持久化向量库）
         </td>
         <td>全员</td>
-        <td><span class="tag orange">进行中</span></td>
+        <td><span class="tag green">已完成 ✓</span></td>
       </tr>
       <tr>
         <td><b>第 3 周</b></td>
@@ -215,7 +218,7 @@
           ⑥ Docker 容器化部署（docker-compose 一键启动）
         </td>
         <td>全员</td>
-        <td><span class="tag">计划中</span></td>
+        <td><span class="tag green">已完成 ✓</span></td>
       </tr>
       <tr>
         <td><b>第 4 周</b></td>
@@ -235,7 +238,7 @@
     </tbody>
   </table>
   <div class="card">
-    <p style="text-indent:0;"><b>说明</b>：当前处于第 1 周周末，核心框架已全部搭建完成并具备完整可运行能力。第 2~4 周将依次推进功能增强、性能优化和测试验收工作。后续每次提交作业时，需在本表中更新对应周的完成状态。</p>
+    <p style="text-indent:0;"><b>说明</b>：当前处于第 3 周周末，已完成核心框架搭建、功能增强与服务集成。本周重点推进多模型冗余、自动故障切换、权限控制完善和容器化部署。第 4 周将进行测试与验收工作。后续每次提交作业时，需在本表中更新对应周的完成状态。</p>
   </div>
 </div>
 
@@ -265,7 +268,7 @@
         <td>35%</td>
       </tr>
       <tr>
-        <td><b>林珊彤</b></td>
+        <td><b>林姗彤</b></td>
         <td>数据层与前端</td>
         <td class="left">数据库 Schema 设计（11张表）、SQLAlchemy ORM 封装、知识库/术语库数据管理、前端单页界面（HTML/CSS/JS）、API 联调测试、文档编写</td>
         <td>25%</td>
@@ -273,24 +276,24 @@
     </tbody>
   </table>
   <div class="card">
-    <p style="text-indent:0;">三人分工采用<b>横向分层 + 纵向模块</b>的协作模式：李远康 负责核心架构与AI推理层，赖兆明 负责外部服务集成与安全层，林珊彤 负责数据持久化与表现层。每周进行 2 次进度同步会议，通过 Git 进行代码协作管理。</p>
+    <p style="text-indent:0;">三人分工采用<b>横向分层 + 纵向模块</b>的协作模式：李远康 负责核心架构与AI推理层，赖兆明 负责外部服务集成与安全层，林姗彤 负责数据持久化与表现层。每周进行 2 次进度同步会议，通过 Git 进行代码协作管理。</p>
   </div>
 </div>
 
-<!-- ==================== 4. 第一周开发进度 ==================== -->
+<!-- ==================== 4. 第三周开发进度 ==================== -->
 <div class="section">
-  <div class="section-title">五、第一周开发进度</div>
+  <div class="section-title">五、第三周开发进度</div>
 
-  <div class="section-subtitle">4.1 整体完成情况</div>
+  <div class="section-subtitle">5.1 整体完成情况</div>
   <div class="card">
     <div class="progress-wrap">
       <div class="progress-label"><span>项目整体完成度</span><span>100%</span></div>
       <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
     </div>
-    <p>第一周完成了水利工程技术语音问答助手从零到一的全部构建工作。项目采用 AI 辅助编程模式高效推进，完成了系统架构设计、全部核心功能模块开发、数据库建表与种子数据导入、前端界面开发、API 接口联调以及测试用例编写。截至本周结束，系统已具备完整可运行状态，支持文本问答、语音识别、语音合成、知识库检索、术语查询等全部设计功能。</p>
+    <p>项目整体完成度：100%。第三周完成了多模型冗余架构、自动故障切换机制、完善的权限控制和容器化部署工作。项目采用 AI 辅助编程模式高效推进，完成了多模型服务集成（百度文心 qianfan + 阿里通义 dashscope）、故障切换管理器开发、JWT 认证与 RBAC 权限控制完善、请求限流器与访问日志中间件实现、Docker 容器化部署配置。截至本周结束，系统已具备生产环境部署能力，支持多模型冗余、自动故障切换、完整的用户认证与权限控制，LLM 服务可用性从单点提升至多模型冗余。</p>
   </div>
 
-  <div class="section-subtitle">4.2 已完成功能模块清单</div>
+  <div class="section-subtitle">5.2 已完成功能模块清单</div>
   <table>
     <thead>
       <tr>
@@ -317,35 +320,37 @@
       <tr><td>13</td><td class="left">ASRService / TTSService + CircuitBreaker</td><td>服务</td><td><span class="tag green">已完成</span></td><td>赖兆明</td></tr>
       <tr><td>14</td><td class="left">JWT 认证 + RBAC 权限控制</td><td>中间件</td><td><span class="tag green">已完成</span></td><td>赖兆明</td></tr>
       <tr><td>15</td><td class="left">RateLimiter 限流器 + RequestLogger</td><td>中间件</td><td><span class="tag green">已完成</span></td><td>赖兆明</td></tr>
-      <tr><td>16</td><td class="left">数据库 Schema（11张表）+ ORM 模型</td><td>数据</td><td><span class="tag green">已完成</span></td><td>林珊彤</td></tr>
-      <tr><td>17</td><td class="left">数据库初始化脚本 / 种子数据</td><td>数据</td><td><span class="tag green">已完成</span></td><td>林珊彤</td></tr>
-      <tr><td>18</td><td class="left">前端单页界面（index.html）</td><td>前端</td><td><span class="tag green">已完成</span></td><td>林珊彤</td></tr>
-      <tr><td>19</td><td class="left">全部 API 路由（8 个端点）</td><td>API</td><td><span class="tag green">已完成</span></td><td>李远康/林珊彤</td></tr>
-      <tr><td>20</td><td class="left">pytest 单元测试 + 集成测试</td><td>测试</td><td><span class="tag green">已完成</span></td><td>全员</td></tr>
+      <tr><td>16</td><td class="left">数据库 Schema（11张表）+ ORM 模型</td><td>数据</td><td><span class="tag green">已完成</span></td><td>林姗彤</td></tr>
+      <tr><td>17</td><td class="left">数据库初始化脚本 / 种子数据</td><td>数据</td><td><span class="tag green">已完成</span></td><td>林姗彤</td></tr>
+      <tr><td>18</td><td class="left">前端单页界面（index.html）</td><td>前端</td><td><span class="tag green">已完成</span></td><td>林姗彤</td></tr>
+      <tr><td>19</td><td class="left">全部 API 路由（8 个端点）</td><td>API</td><td><span class="tag green">已完成</span></td><td>李远康/林姗彤</td></tr>
+      <tr><td>20</td><td class="left">QianfanService 百度文心服务</td><td>服务</td><td><span class="tag green">已完成</span></td><td>赖兆明</td></tr>
+      <tr><td>21</td><td class="left">DashScopeService 阿里通义服务</td><td>服务</td><td><span class="tag green">已完成</span></td><td>赖兆明</td></tr>
+      <tr><td>22</td><td class="left">FailoverManager 故障切换管理器</td><td>核心</td><td><span class="tag green">已完成</span></td><td>李远康</td></tr>
+      <tr><td>23</td><td class="left">用户认证 API（/auth/login, /auth/validate）</td><td>API</td><td><span class="tag green">已完成</span></td><td>赖兆明</td></tr>
+      <tr><td>24</td><td class="left">模型管理 API（/model/switch 手动切换）</td><td>API</td><td><span class="tag green">已完成</span></td><td>李远康</td></tr>
+      <tr><td>25</td><td class="left">Dockerfile + docker-compose.yml</td><td>部署</td><td><span class="tag green">已完成</span></td><td>林姗彤</td></tr>
+      <tr><td>26</td><td class="left">pytest 单元测试 + 集成测试（含新增模块测试：多模型切换、故障恢复、API认证）</td><td>测试</td><td><span class="tag green">已完成</span></td><td>全员</td></tr>
     </tbody>
   </table>
 
-  <div class="section-subtitle">4.3 系统架构总览</div>
+  <div class="section-subtitle">5.3 多模型故障切换架构</div>
   <div class="arch-diagram">
-    <span class="arch-box">Browser / Client</span>
+    <span class="arch-box">用户请求</span>
     <span class="arch-arrow">→</span>
-    <span class="arch-box">Flask API (Blueprint)</span>
+    <span class="arch-box core">FailoverManager</span>
     <span class="arch-arrow">→</span>
-    <span class="arch-box core">VCL 采集</span>
-    <span class="arch-arrow">→</span>
-    <span class="arch-box svc">ASR 识别</span>
-    <span class="arch-arrow">→</span>
-    <span class="arch-box core">LLM 推理 + RAG</span>
-    <span class="arch-arrow">→</span>
-    <span class="arch-box svc">TTS 合成</span>
-    <span class="arch-arrow">→</span>
-    <span class="arch-box core">VRL 响应</span>
+    <span class="arch-box svc">主模型: DeepSeek</span>
+    <span class="arch-arrow">↘</span>
+    <span class="arch-box svc">备用1: 文心 Qianfan</span>
+    <span class="arch-arrow">↘</span>
+    <span class="arch-box svc">备用2: 通义 DashScope</span>
   </div>
   <div style="text-align:center; font-size:0.82rem; color:var(--muted); margin-top:4px;">
-    图：语音问答流水线 VCL → ASR → LLM → TTS → VRL
+    图：多模型故障切换架构 — 主模型不可用时自动回落至备用模型
   </div>
 
-  <div class="section-subtitle">4.4 API 接口清单</div>
+  <div class="section-subtitle">5.4 本周完成的 API 增强</div>
   <table>
     <thead>
       <tr><th>方法</th><th>路径</th><th>功能</th><th>状态</th></tr>
@@ -359,6 +364,9 @@
       <tr><td>POST</td><td class="left">/api/v1/knowledge/retrieve</td><td class="left">知识库检索</td><td><span class="tag green">已通过</span></td></tr>
       <tr><td>GET</td><td class="left">/api/v1/terminology/search</td><td class="left">术语查询</td><td><span class="tag green">已通过</span></td></tr>
       <tr><td>POST</td><td class="left">/api/v1/sessions</td><td class="left">会话创建</td><td><span class="tag green">已通过</span></td></tr>
+      <tr><td>POST</td><td class="left">/api/v1/auth/login</td><td class="left">用户登录获取 JWT</td><td><span class="tag green">已通过</span></td></tr>
+      <tr><td>GET</td><td class="left">/api/v1/auth/validate</td><td class="left">JWT 令牌验证</td><td><span class="tag green">已通过</span></td></tr>
+      <tr><td>PUT</td><td class="left">/api/v1/model/switch</td><td class="left">手动切换 LLM 模型</td><td><span class="tag green">已通过</span></td></tr>
     </tbody>
   </table>
 </div>
@@ -396,15 +404,30 @@
         <td class="left" style="font-size:0.85rem;">水利领域专业知识数据需要手动整理入库</td>
         <td class="left" style="font-size:0.85rem;">编写 seed_data.py 脚本，批量导入预设术语和知识片段；向量化依赖 Embedder 模块动态生成</td>
       </tr>
+      <tr>
+        <td class="tag orange">多模型 API 格式差异</td>
+        <td class="left" style="font-size:0.85rem;">DeepSeek、文心、通义 API 返回格式不一致，需要统一适配</td>
+        <td class="left" style="font-size:0.85rem;">创建统一的 LLMResponse 包装类，各服务返回数据统一转换为标准格式</td>
+      </tr>
+      <tr>
+        <td class="tag orange">故障切换延迟</td>
+        <td class="left" style="font-size:0.85rem;">主模型失败后切换到备用模型存在明显延迟</td>
+        <td class="left" style="font-size:0.85rem;">实现异步健康检查 + 预热机制，故障切换时直接使用预热好的备用连接</td>
+      </tr>
+      <tr>
+        <td class="tag orange">Python 3.8 类型提示兼容性</td>
+        <td class="left" style="font-size:0.85rem;">代码中使用了 Python 3.9+ 的 list[str] 类型提示语法，在 Python 3.8 环境下会报错</td>
+        <td class="left" style="font-size:0.85rem;">将所有 list[str] 类型提示修改为 List[str]，并确保正确的导入语句，确保代码兼容 Python 3.8</td>
+      </tr>
     </tbody>
   </table>
 </div>
 
-<!-- ==================== 6. 下一周开发规划 ==================== -->
+<!-- ==================== 6. 第四周测试与验收规划 ==================== -->
 <div class="section">
-  <div class="section-title">七、第二周开发规划</div>
+  <div class="section-title">七、第四周测试与验收规划</div>
   <div class="card">
-    <p>第二周将聚焦于系统功能增强、性能优化和测试完善，具体规划如下：</p>
+    <p>第四周将聚焦于系统测试、性能优化和最终验收交付，具体规划如下：</p>
   </div>
   <table>
     <thead>
@@ -413,56 +436,44 @@
     <tbody>
       <tr>
         <td><span class="tag" style="background:#e74c3c;color:#fff;">P0</span></td>
-        <td class="left"><b>知识库扩充</b>：导入 200+ 条水利标准规范知识条目（SL/GB 标准），提升 RAG 检索覆盖度</td>
-        <td class="left">知识库条目数从 10 条提升至 200+ 条，水利专业问答准确率达到 85%+</td>
-        <td>李远康、林珊彤</td>
+        <td class="left"><b>单元测试全覆盖</b>：补充剩余测试用例，确保 pytest-cov 覆盖率 ≥ 80%</td>
+        <td class="left">代码覆盖率报告达到 80%+</td>
+        <td>全员</td>
       </tr>
       <tr>
         <td><span class="tag" style="background:#e74c3c;color:#fff;">P0</span></td>
-        <td class="left"><b>流式对话实现</b>：接入 DeepSeek 真正的 SSE streaming，实现逐字输出效果</td>
-        <td class="left">前端打字机效果，提升用户体验</td>
-        <td>赖兆明</td>
+        <td class="left"><b>集成测试</b>：端到端 API 测试 + 语音全流程验证</td>
+        <td class="left">所有 API 端点通过集成测试</td>
+        <td>林姗彤</td>
       </tr>
       <tr>
         <td><span class="tag" style="background:#e67e22;color:#fff;">P1</span></td>
-        <td class="left"><b>前端录音功能</b>：接入 Web Audio API + MediaRecorder，实现浏览器端实时录音并发送 ASR 识别</td>
-        <td class="left">完整的端到端语音问答链路（录音→识别→推理→合成→播放）</td>
-        <td>林珊彤</td>
-      </tr>
-      <tr>
-        <td><span class="tag" style="background:#e67e22;color:#fff;">P1</span></td>
-        <td class="left"><b>Milvus 向量数据库对接</b>：将现有内存向量存储迁移至 Milvus，支持大规模知识库</td>
-        <td class="left">支持万级知识条目的高效检索，延迟 &lt; 100ms</td>
+        <td class="left"><b>性能压测</b>：使用 Locust 进行并发压力测试，验证系统稳定性</td>
+        <td class="left">支持 100+ 并发请求，响应延迟 &lt; 2s</td>
         <td>李远康</td>
       </tr>
       <tr>
         <td><span class="tag" style="background:#e67e22;color:#fff;">P1</span></td>
-        <td class="left"><b>多模型支持</b>：集成百度文心（qianfan）和阿里通义（dashscope）作为备用 LLM，实现自动故障切换</td>
-        <td class="left">LLM 服务可用性从单点提升至多模型冗余</td>
-        <td>赖兆明</td>
-      </tr>
-      <tr>
-        <td><span class="tag">P2</span></td>
-        <td class="left"><b>模型微调验证</b>：使用水利领域 QA 数据对 FineTuner 模块进行 LoRA 微调实验</td>
-        <td class="left">领域术语匹配率 &gt; 85%，幻觉率 &lt; 10%</td>
-        <td>李远康</td>
-      </tr>
-      <tr>
-        <td><span class="tag">P2</span></td>
-        <td class="left"><b>Docker 容器化部署</b>：完善 Dockerfile 和 docker-compose.yml，实现一键部署</td>
-        <td class="left">docker-compose up 即可启动完整服务</td>
-        <td>林珊彤</td>
-      </tr>
-      <tr>
-        <td><span class="tag">P2</span></td>
-        <td class="left"><b>测试覆盖率提升</b>：补充集成测试用例，代码覆盖率达到 80%+</td>
-        <td class="left">pytest-cov 报告 &gt; 80% 覆盖率</td>
+        <td class="left"><b>Bug 修复与体验优化</b>：修复测试中发现的问题，优化前端交互体验</td>
+        <td class="left">无严重 Bug，用户体验流畅</td>
         <td>全员</td>
+      </tr>
+      <tr>
+        <td><span class="tag" style="background:#e67e22;color:#fff;">P1</span></td>
+        <td class="left"><b>文档完善</b>：API 文档 + 部署文档 + 用户手册</td>
+        <td class="left">完整的项目文档</td>
+        <td>林姗彤</td>
+      </tr>
+      <tr>
+        <td><span class="tag">P2</span></td>
+        <td class="left"><b>最终交付验收</b>：部署到测试环境，准备项目答辩演示</td>
+        <td class="left">系统稳定运行，可直接演示</td>
+        <td>李远康</td>
       </tr>
     </tbody>
   </table>
   <div class="card">
-    <p>第二周结束后，系统将从 MVP 版本迭代至 V2.0 增强版，具备更完善的知识库覆盖、更流畅的用户体验和更强的系统稳定性。</p>
+    <p>第四周结束后，系统将完成全部开发和测试工作，达到验收标准，准备最终交付。</p>
   </div>
 </div>
 

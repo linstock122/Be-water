@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """向量数据库封装（报告 9.2.2）"""
-from typing import Optional
+from typing import Optional, List
 from app.core.base_module import BaseModule
 
 # 模拟知识库数据
@@ -60,8 +60,8 @@ class VectorStore(BaseModule):
         self._docs.clear()
         self.set_status("idle")
 
-    def search(self, query_vec: list[float], top_k: int = 20,
-               filters: dict = None) -> list:
+    def search(self, query_vec: List[float], top_k: int = 20,
+               filters: dict = None) -> List:
         """向量检索（余弦相似度）"""
         from app.utils.helpers import cosine_similarity
         results = []
